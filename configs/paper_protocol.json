@@ -1,0 +1,50 @@
+{
+  "source": "ICLR 2026 final paper, Sections 3 and Appendix E; supplemental real-world code",
+  "simulation": {
+    "benchmark": "RoboMimic proficient-human",
+    "tasks": ["lift", "can", "square", "tool_hang"],
+    "demonstrations_per_task": 200,
+    "policy": "diffusion policy",
+    "prediction_horizon": 32,
+    "action_horizon": 16,
+    "epochs": 1000,
+    "checkpoint_every_epochs": 50,
+    "checkpoint_selection_rollouts": 50,
+    "evaluation_rollouts": 200,
+    "baseline_frequencies_hz": [20, 40, 80],
+    "async_injected_delay_s": 0.1,
+    "targets": ["commanded_action", "reached_joint_state"]
+  },
+  "door_insertion": {
+    "demonstrations": 150,
+    "checkpoint_epoch": 800,
+    "evaluation_rollouts": 50,
+    "baseline_frequencies_hz": [10, 20, 40, 80],
+    "sync_action_horizon": 16,
+    "async_action_horizon": 24,
+    "async_spare_actions": 8
+  },
+  "throughput": {
+    "policy": "pi0.5 fine-tuned on DROID reached states",
+    "tasks": ["fruit_packaging", "trash_cleaning"],
+    "episode_seconds": 60,
+    "objects_per_episode": 15,
+    "rollouts_per_method": 5
+  },
+  "supplemental_real_world_defaults": {
+    "num_candidates": 16,
+    "score_horizon": 8,
+    "sampled_curvature_points": 100,
+    "open_loop_horizon": 8,
+    "terminal_path_speed_interval": [0.0, 1.0],
+    "torque_margin": 0.99,
+    "velocity_margin": 0.7,
+    "pd_position_gain_scale": 1.4
+  },
+  "unresolved": [
+    "Simulation candidate count and score horizon are not independently specified; defaults borrow the supplemental hardware example.",
+    "Training backbone, observation horizon, optimizer and learning-rate schedule are absent from the supplemental archive.",
+    "Robot-specific limits, controller parameters, gripper acceleration and dataset state extraction need an explicit benchmark adapter.",
+    "Paper Appendix E.5 defines SOD as rollout/demo duration, inverse to the speedup interpretation in figures; report both ratios."
+  ]
+}

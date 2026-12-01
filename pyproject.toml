@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "race-reproduction"
+version = "0.1.0"
+description = "Independent, paper-grounded implementation of Reachability-aware Accelerated Chunk Execution"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.26,<2", "scipy>=1.11,<2", "toppra==0.6.3"]
+
+[project.optional-dependencies]
+data = ["h5py>=3.10,<4"]
+sim = ["mujoco>=3.2,<4"]
+dev = ["pytest>=8,<9", "h5py>=3.10,<4", "mujoco>=3.2,<4"]
+
+[project.scripts]
+race-demo = "race.demo:main"
+race-retime = "race.offline:main"
+race-relabel = "race.data:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,62 @@
+{
+  "retrieved_date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "paper": "Time Optimal Execution of Action Chunk Policies Beyond Demonstration Speed",
+  "venue": "ICLR 2026",
+  "files": [
+    {
+      "file": "race_iclr2026.pdf",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf",
+      "sha256": "f84049e036d621ca69dee853678d3611eb5e8919114c636900d9f49c27ce90cd",
+      "bytes": 5891993
+    },
+    {
+      "file": "race_supplement.zip",
+      "source_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Supplemental-Conference.zip",
+      "sha256": "ead9213ef127d00adc6e5b07309e84d148f8f521d46b3a38ade1737fd623428b",
+      "bytes": 37566
+    },
+    {
+      "file": "supplement/async_ws_client.py",
+      "source_archive": "race_supplement.zip",
+      "sha256": "418001e34a8127818ac3b27298a57adb05ce1848407f7e73b7c2c8e2e33625e6",
+      "bytes": 3356
+    },
+    {
+      "file": "supplement/async_ws_server.py",
+      "source_archive": "race_supplement.zip",
+      "sha256": "b3b77c023006163fa04eeb01d9cfaec90bc8e58b93125ae6db1177e69ef0bcfb",
+      "bytes": 4551
+    },
+    {
+      "file": "supplement/inference_toppra.py",
+      "source_archive": "race_supplement.zip",
+      "sha256": "bafe4ddae4427f005ec80a717994c3f51abc3178e0962f49ead019581035443c",
+      "bytes": 40746
+    },
+    {
+      "file": "supplement/panda.py",
+      "source_archive": "race_supplement.zip",
+      "sha256": "29d0429631028cac2122b0b917a1682f8d38bd00e850439b5399d36b0cee48cf",
+      "bytes": 64421
+    },
+    {
+      "file": "supplement/panda_env.py",
+      "source_archive": "race_supplement.zip",
+      "sha256": "7b7601b4ff0b8b049958b5d7e36245a738b9a796f06b5f9498de922cc9ea26a6",
+      "bytes": 7101
+    },
+    {
+      "file": "supplement/toppra_interpolator.py",
+      "source_archive": "race_supplement.zip",
+      "sha256": "dab8d7c3658ad6e0e1d5fa1d3ae22564f586ad5866b985048aa392add1a2ce5c",
+      "bytes": 13977
+    },
+    {
+      "file": "supplement/toppra_server.py",
+      "source_archive": "race_supplement.zip",
+      "sha256": "7cbcc1a8d5c3d1f470299613db62bc75cf34a1da76eb2421807c3b3a773ed8de",
+      "bytes": 10366
+    }
+  ]
+}
