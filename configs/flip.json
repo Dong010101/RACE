@@ -1,0 +1,29 @@
+{
+  "task": "flip",
+  "forcebench_run": "flipping_pi05.yaml",
+  "variant": "tcp_kinematic_migration",
+  "model": {
+    "train_config": "pi05_flexiv_1arm_2cam_flip_fp2_v3_selected_fixed_15hz",
+    "checkpoint": "/home/noematrix/data/forcebench_datasets/checkpoints/flip_fp2_v3_selected/pi0.5/pi05_flexiv_1arm_2cam_flip_fp2_v3_selected_fixed_15hz/flip_fp2_v3_selected_fixed_15hz/49999",
+    "decoder": "stochastic_10_step",
+    "training": "dedicated_flip_non_rtc_50k"
+  },
+  "execution": {
+    "action_hz": 15.0,
+    "num_candidates": 4,
+    "planning_horizon": 16,
+    "score_horizon": 8,
+    "gridpoints_per_waypoint": 20,
+    "rotation_length_m": 0.1,
+    "chart_radius_rad": 1.5,
+    "limit_margin": 0.9,
+    "inference_timeout_s": 30.0,
+    "max_input_age_s": 0.25,
+    "max_observation_age_s": 2.0,
+    "max_state_camera_skew_s": 0.05,
+    "max_planning_s": 0.5,
+    "max_control_lateness_s": 0.1,
+    "max_policy_step_m": 0.035,
+    "max_policy_step_rad": 0.06
+  }
+}

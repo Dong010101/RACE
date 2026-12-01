@@ -1,6 +1,6 @@
 # RACE：动作块策略的时间最优执行复现
 
-基于 [ICLR 2026 正式论文](https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf) 实现 **Reachability-aware Accelerated Chunk Execution**。这是第一版独立算法实现，已经可以运行 CPU 示例、处理离线预测、转换训练标签和接入异步策略采样。
+基于 [ICLR 2026 正式论文](https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Paper-Conference.pdf) 实现 **Reachability-aware Accelerated Chunk Execution**。提供独立算法核心、离线预测处理、训练标签转换、异步策略接口，以及复用本地 PTS/FreeSpeed/ForceBench 框架的 flip、polish 部署入口。
 
 截至 2026-12-01，[项目页](https://clvrai.github.io/RACE/)仍显示 Code Coming Soon，但会议网站提供了包含 **7 个核心 Python 文件**的[补充材料](https://proceedings.iclr.cc/paper_files/paper/2026/file/fab80bb9d97e9b9ff5c19f91f72838c6-Supplemental-Conference.zip)。原始 PDF、ZIP 和参考代码保存在 `docs/sources/`。补充材料缺少完整训练工程，以及支持 `sd_end_min` 参数的 TOPPRA 修改版；本项目使用公开的 `toppra==0.6.3` 实现末端区间支持，没有直接运行补充材料里的机器人脚本。
 
@@ -16,10 +16,24 @@
 | 重规划与回退 | 每到下一 waypoint 从实测状态重规划；不可控时执行一个原频率 PD 目标，再尝试求解 |
 | 动力学接口 | 可注入 `inverse_dynamics(q, qd, qdd)`；提供 MuJoCo 刚体模型适配和合成对角惯量模型 |
 | 记录与指标 | NPZ 轨迹、约束检查、候选评分；成功率及两种互为倒数的时间比值 |
+| Flip / Polish 部署 | `race.run`：ForceBench 双相机观测、设备准备、WebSocket、视频/HDF5、`trial-v1` 评分；`race.server` 提供多候选 |
 
 这部分实现面向**反归一化后的绝对关节到达状态**，单位为 rad 和 rad/s；夹爪单独传递。论文需要用到达状态重新训练或微调策略。现有预测动作指令的 OpenPI checkpoint，即使输出为绝对位姿，也不能直接宣称满足 RACE 的训练目标。
 
-尚未完成：RoboMimic 图像策略训练和完整任务 rollout、DROID 到达状态微调、Flexiv/Franka 真机闭环接入、论文成功率与任务加速结果。`configs/paper_protocol.json` 保存这些实验的论文参数和缺失信息，**它是实验协议记录，不是训练配置文件**。
+新增部署模式明确标为 **`race_tcp`**：复用现有 15 Hz、50×7 的 TCP 模型契约，在局部 SO(3) 坐标中规划，并使用 TCP 速度/加速度限制。它不是论文关节力矩约束版本。默认独立采样 N=4，支持修改；服务端暂为顺序采样。flip、polish 的 mock 生命周期已经跑通，操作说明见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+
+尚未完成：RoboMimic 图像策略训练和完整任务 rollout、DROID 到达状态微调、Flexiv/Franka 真机验证、论文成功率与任务加速结果。`configs/paper_protocol.json` 保存这些实验的论文参数和缺失信息，**它是实验协议记录，不是训练配置文件**。
+
+## Flip / Polish 框架入口
+
+```bash
+uv pip install --python .venv/bin/python -e '.[dev,deploy]'
+scripts/python.sh -m race.run --task flip --mode inspect
+scripts/python.sh -m race.run --task flip --mode mock --duration 5
+scripts/python.sh -m race.run --task polish --mode mock --duration 5
+```
+
+默认自动查找本地 `ForceBenchWeb`；可用 `RACE_FORCEBENCH_ROOT` 指定。`--mode dry-run` 使用真实模型服务和模拟设备，`--mode real` 使用既有机器人设备。启动服务、真实 checkpoint 路径、参数与公平评分流程见 [部署说明](docs/DEPLOYMENT.md)。现有 PTS/FreeSpeed checkpoint 的默认路径在本机不存在，本次没有启动真实模型或机器人。
 
 ## 运行
 

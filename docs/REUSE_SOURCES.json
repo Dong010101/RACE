@@ -1,0 +1,79 @@
+[
+  {
+    "project": "pts",
+    "path": "policy/pts",
+    "commit": "5aac7b62469d92046a35cce40f25f706b8f9afe9"
+  },
+  {
+    "project": "freespeed",
+    "path": "policy/freespeed",
+    "commit": "7204a50f96cf2cd25a3ae0685319612a2e6588f4"
+  },
+  {
+    "vendored": "src/race/trial.py",
+    "source": "policy/pts/src/pts/trial.py",
+    "sha256": "b671f65609ef7c54f70678a7098bc5cbfb4b26e5f5939731ecdfbc800926ffb1"
+  },
+  {
+    "vendored": "src/race/model_contract.py",
+    "source": "policy/pts/src/pts/model_contract.py",
+    "sha256": "4c32acd0c13bb44d77d7e8e41e9e6880f4af6752af08a2c0923a1f4d64e7ce78"
+  },
+  {
+    "project": "ForceBenchWeb",
+    "commit": "a8fe9b2070bb38dbe0dc5b158e00e56a26a094cf",
+    "note": "Local working tree has pre-existing modifications; file hashes below identify inspected contents."
+  },
+  {
+    "source": "policy/pts/src/pts/run.py",
+    "sha256": "d140d8f5f90e409c456872484d62b141489e34600bf4b1b0ccc80ca7e255e61a"
+  },
+  {
+    "source": "policy/pts/src/pts/forcebench.py",
+    "sha256": "221f8d3ce22ed1935457d67daf312c0cb83352d9ee8568dc6c9f30cbdca77ef7"
+  },
+  {
+    "source": "policy/pts/src/pts/mock.py",
+    "sha256": "b4d4f4840d64c9978ed4d5c00fb44b67fc680caadd6acc7b328dac87a59848bb"
+  },
+  {
+    "source": "policy/pts/tests/test_trial.py",
+    "sha256": "a242949272ce75f10625fe1d2c2753129b217409c4d64713c93f90c655a74a40"
+  },
+  {
+    "source": "policy/freespeed/freespeed/model.py",
+    "sha256": "9834be93fdb75977dbb1282ce291116a29544ced21b9da21471596bd0ccb640a"
+  },
+  {
+    "source": "policy/freespeed/freespeed/forcebench.py",
+    "sha256": "348362da79ca2cb2c873c5424f15e4db1d7e545dfc0fb5cc30c39b3d3827b452"
+  },
+  {
+    "source": "policy/freespeed/configs/flip.json",
+    "sha256": "6144b3563ced7dac6e89b96eb4ecf722abf5943f98672ba9af717784af6539e9"
+  },
+  {
+    "source": "policy/freespeed/configs/polish.json",
+    "sha256": "18800361ab04a4264f29b52deee8fb967f14764d0cf4e702255b6539ff707b14"
+  },
+  {
+    "source": "ForceBenchWeb/forcebench/runner/lifecycle.py",
+    "sha256": "4ba93790e08d2df362479bd07e7162cd9ace864a8085413b83fb4f010cffa1eb"
+  },
+  {
+    "source": "ForceBenchWeb/forcebench/runner/execution.py",
+    "sha256": "0fb664163c7cda8ff386d35dd7928111554829f5158811ca74e9cc3b8da2e66e"
+  },
+  {
+    "source": "ForceBenchWeb/forcebench/orchestrator/runtime.py",
+    "sha256": "67e64ca389c1202a70b00fcffcf494ca25dde045cb39cf8f45c9052bff3b0d80"
+  },
+  {
+    "source": "ForceBenchWeb/forcebench/runner/transport.py",
+    "sha256": "96edb26c7e3ec891a19866341008b3f6d8c2260ba2bc52a48ca940691349803f"
+  },
+  {
+    "source": "ForceBenchWeb/forcebench/config.py",
+    "sha256": "01861003e1c223c452146301a34d8e6b3392de77efc5efa89e2119ec9f3a18ae"
+  }
+]

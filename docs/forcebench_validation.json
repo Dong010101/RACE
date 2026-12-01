@@ -1,0 +1,293 @@
+{
+  "date": "2026-12-01",
+  "mode": "mock",
+  "policy": "synthetic; no model weights",
+  "candidate_count": 4,
+  "pytest_passed": 51,
+  "network_check": "OpenPI WebsocketPolicyServer + ForceBench OpenPIWebSocketPolicyClient loopback, four candidates preserved",
+  "tasks": {
+    "flip": {
+      "artifact_dir": "artifacts/flip_forcebench_final",
+      "outcome": "timeout",
+      "task_success": false,
+      "duration_s": 5.008383734035306,
+      "commands_sent": 414,
+      "completed_waypoints": 60,
+      "replans": 61,
+      "plan_reasons": {
+        "initial_state_uncontrollable_or_solver_failed": 57,
+        "retimed": 4
+      },
+      "responses": 31,
+      "discarded_prefixes": [
+        0,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "planning_ms_mean": 6.527247563859478,
+      "planning_ms_max": 22.850967943668365,
+      "cleanup_errors": [],
+      "datasets": {
+        "lowdim.h5": {
+          "gripper_state": [
+            720
+          ],
+          "joint_position": [
+            720,
+            7
+          ],
+          "joint_velocity": [
+            720,
+            7
+          ],
+          "measured_wrench": [
+            720,
+            6
+          ],
+          "tcp_pose": [
+            720,
+            7
+          ],
+          "tcp_velocity": [
+            720,
+            6
+          ],
+          "timestamp_monotonic_s": [
+            720
+          ],
+          "timestamp_wall_s": [
+            720
+          ]
+        },
+        "control.h5": {
+          "gripper_command": [
+            445
+          ],
+          "gripper_deferred": [
+            445
+          ],
+          "gripper_requested": [
+            445
+          ],
+          "gripper_suppressed": [
+            445
+          ],
+          "infer_latency_ms": [
+            445
+          ],
+          "mode": [
+            445
+          ],
+          "raw_action": [
+            445,
+            50,
+            7
+          ],
+          "tcp_target": [
+            445,
+            7
+          ],
+          "timestamp_monotonic_s": [
+            445
+          ],
+          "timestamp_wall_s": [
+            445
+          ]
+        }
+      },
+      "videos": {
+        "front.mp4": {
+          "frames": 152,
+          "bytes": 4153543,
+          "first_frame_shape": [
+            720,
+            1280,
+            3
+          ]
+        },
+        "global.mp4": {
+          "frames": 152,
+          "bytes": 4172339,
+          "first_frame_shape": [
+            720,
+            1280,
+            3
+          ]
+        },
+        "wrist.mp4": {
+          "frames": 152,
+          "bytes": 4144972,
+          "first_frame_shape": [
+            720,
+            1280,
+            3
+          ]
+        }
+      }
+    },
+    "polish": {
+      "artifact_dir": "artifacts/polish_forcebench_final",
+      "outcome": "timeout",
+      "task_success": false,
+      "duration_s": 5.003286928054877,
+      "commands_sent": 414,
+      "completed_waypoints": 59,
+      "replans": 60,
+      "plan_reasons": {
+        "initial_state_uncontrollable_or_solver_failed": 60
+      },
+      "responses": 30,
+      "discarded_prefixes": [
+        0,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "planning_ms_mean": 7.036908252242331,
+      "planning_ms_max": 22.87372201681137,
+      "cleanup_errors": [],
+      "datasets": {
+        "lowdim.h5": {
+          "gripper_state": [
+            723
+          ],
+          "joint_position": [
+            723,
+            7
+          ],
+          "joint_velocity": [
+            723,
+            7
+          ],
+          "measured_wrench": [
+            723,
+            6
+          ],
+          "tcp_pose": [
+            723,
+            7
+          ],
+          "tcp_velocity": [
+            723,
+            6
+          ],
+          "timestamp_monotonic_s": [
+            723
+          ],
+          "timestamp_wall_s": [
+            723
+          ]
+        },
+        "control.h5": {
+          "gripper_command": [
+            444
+          ],
+          "gripper_deferred": [
+            444
+          ],
+          "gripper_requested": [
+            444
+          ],
+          "gripper_suppressed": [
+            444
+          ],
+          "infer_latency_ms": [
+            444
+          ],
+          "mode": [
+            444
+          ],
+          "raw_action": [
+            444,
+            50,
+            7
+          ],
+          "tcp_target": [
+            444,
+            7
+          ],
+          "timestamp_monotonic_s": [
+            444
+          ],
+          "timestamp_wall_s": [
+            444
+          ]
+        }
+      },
+      "videos": {
+        "global.mp4": {
+          "frames": 152,
+          "bytes": 4380926,
+          "first_frame_shape": [
+            720,
+            1280,
+            3
+          ]
+        },
+        "wrist.mp4": {
+          "frames": 152,
+          "bytes": 4371923,
+          "first_frame_shape": [
+            720,
+            1280,
+            3
+          ]
+        }
+      }
+    }
+  }
+}

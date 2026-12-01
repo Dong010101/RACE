@@ -6,7 +6,7 @@
 
 ```bash
 .venv/bin/python -m pytest -q
-# 28 passed in 0.59s
+# 51 passed（包含下述部署测试）
 
 .venv/bin/python -m race.demo --output artifacts/demo_20261201
 .venv/bin/python -m race.offline \
@@ -51,3 +51,40 @@
 离线 CLI 与直接规划保存的 NPZ 已逐字段比较，结果完全一致。
 
 这些结果只证明本地算法和接口通过所列检查。没有运行训练模型、RoboMimic 操作任务、接触动力学闭环或真机试验，不能据此声称达到论文的成功率或任务加速倍数。
+
+## PTS / FreeSpeed 框架复用验证
+
+新增 23 项测试，合计 **51 passed**。覆盖原样复用的 `trial-v1` 协议、多候选独立策略调用和输出变换保留、错误任务/模型/解码契约拒绝、跨 ±π 旋转分支、TCP 初始速度与终点、SO(3) 角速度的独立有限差分比较、非法实测状态拒绝、观测时刻进度查询和在途推理取消后的设备清理。
+
+网络测试实际运行本地 OpenPI `WebsocketPolicyServer`，通过 ForceBench `OpenPIWebSocketPolicyClient` 发送 NumPy 观测，确认四份不同候选经 msgpack/WebSocket 往返后完整保留。使用的是合成策略，不包含真实 GPU 模型。另已在本机既有 OpenPI Python 环境运行 `race.server --help`，并通过独立进程阻断 TOPPRA 导入的测试，确认模型服务不依赖规划器安装。
+
+已运行两个任务的 `--mode inspect`，均正确解析为 15 Hz 策略、100 Hz 控制和各自训练配置。最后一轮完整 mock 录制命令：
+
+```bash
+scripts/python.sh -m race.run --task flip --mode mock \
+  --duration 5 --session flip_forcebench_final
+scripts/python.sh -m race.run --task polish --mode mock \
+  --duration 5 --session polish_forcebench_final
+scripts/python.sh -m race.trial export \
+  artifacts/flip_forcebench_final artifacts/polish_forcebench_final \
+  --output artifacts/forcebench_final_trials.csv
+```
+
+| 记录 | flip | polish |
+| --- | --- | --- |
+| 候选数 / horizon / 维度 | 4 / 50 / 7 | 4 / 50 / 7 |
+| 任务时长 | 5.008 s | 5.003 s |
+| 控制指令 / 完成的指令 waypoint | 414 / 60 | 414 / 59 |
+| 重规划 / TOPP 成功 / 回退 | 61 / 4 / 57 | 60 / 0 / 60 |
+| 收到推理回复数 | 31 | 30 |
+| 单次规划均值 / 最大耗时 | 6.53 / 22.85 ms | 7.04 / 22.87 ms |
+| 结束状态 | timeout，success=false | timeout，success=false |
+| 清理错误 | 0 | 0 |
+
+两次验证并发运行于同一 CPU，不是独立性能基准。合成 mock 使用瞬时位姿更新、零实测 TCP 速度；丢弃过期前缀后，从零速度起步追赶更远首目标可能违反固定初始路径速度下的加速度约束，因而频繁回退。这里如实保留所有回退，**没有据此报告加速效果**。
+
+每个任务的 global/wrist（及配置中的 front）MP4 均可解码，视频帧数非零。`lowdim.h5` 保存 TCP 位姿/速度、关节位置/速度、夹爪、力矩与时间戳；`control.h5` 保存实际目标、原候选、推理时延和夹爪发送状态。两种 HDF5 的单调时间戳、所有候选 NPZ 的有限性和 `[4,50,7]` 形状均已检查；CSV 保留两个失败/超时记录。
+
+可审查统计见 [forcebench_validation.json](docs/forcebench_validation.json)。本地原始记录为 [flip](artifacts/flip_forcebench_final/) 和 [polish](artifacts/polish_forcebench_final/)，较大的录像/HDF5 保留在被 Git 忽略的 `artifacts/` 中。
+
+默认 checkpoint 路径在本机不存在，因此模型权重加载、真实模型 dry-run、Flexiv 实机和操作质量尚未验证。TCP 迁移模式的约束范围、规划保持间隙与模型语义见 [DEPLOYMENT.md](docs/DEPLOYMENT.md)。

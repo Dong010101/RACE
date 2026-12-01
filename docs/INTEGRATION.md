@@ -2,6 +2,8 @@
 
 `RACEPlanner` 不依赖 PyTorch/JAX，只依赖策略返回反归一化的到达状态候选。模型本身可以在已有的训练/推理环境运行。
 
+已实现的 flip/polish ForceBench 入口见 [DEPLOYMENT.md](DEPLOYMENT.md)。它是复用现有 TCP 模型和控制器的独立 `race_tcp` 迁移模式；下述关节空间接口保持原本的到达状态/力矩语义。
+
 ## 一次规划
 
 ```python
