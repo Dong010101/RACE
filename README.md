@@ -24,6 +24,21 @@
 
 尚未完成：RoboMimic 图像策略训练和完整任务 rollout、DROID 到达状态微调、Flexiv/Franka 真机验证、论文成功率与任务加速结果。`configs/paper_protocol.json` 保存这些实验的论文参数和缺失信息，**它是实验协议记录，不是训练配置文件**。
 
+## CPU 仿真复现
+
+仿真入口使用仓库内的 MuJoCo 7 关节资产，复用 RACE 规划器、TOPP-RA、MuJoCo 逆动力学和候选评分。RoboMimic 四个任务的 PH low-dimensional 数据由脚本下载并校验，具体步骤见 [SIMULATION.md](docs/SIMULATION.md)。
+
+```bash
+uv pip install --python .venv/bin/python -e '.[simulation,dev]'
+.venv/bin/python scripts/setup_sim.py --validate-robomimic
+.venv/bin/python -m race.sim \
+  --config configs/simulation.json \
+  --output artifacts/simulation_protocol \
+  --rollouts 3
+```
+
+默认配置包含 Lift、Can、Square、Tool Hang，评估频率为 20、40、80 Hz。`GoalPolicy` 是用于验证仿真链路的 reached-state fixture policy，替换为训练 checkpoint 的接口和数据准备方式见 [SIMULATION.md](docs/SIMULATION.md)。仿真结果不会被表述为论文任务成功率。
+
 ## Flip / Polish 框架入口
 
 ```bash

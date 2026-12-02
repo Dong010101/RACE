@@ -1,0 +1,30 @@
+{
+  "schema_version": "race-simulation-validation-v1",
+  "config": "configs/simulation.json",
+  "asset": "assets/sim/race7.xml",
+  "tasks": [
+    "lift",
+    "can",
+    "square",
+    "tool_hang"
+  ],
+  "methods": [
+    "action_fast_forward",
+    "state_fast_forward",
+    "race"
+  ],
+  "frequencies_hz": [
+    20,
+    40,
+    80
+  ],
+  "rollouts_per_point": 3,
+  "episodes": 108,
+  "points": 36,
+  "successful_episodes": 68,
+  "race_plan_ms_mean": 5.540424381626507,
+  "race_plan_ms_min": 4.103632183590283,
+  "race_plan_ms_max": 6.872440494286518,
+  "policy": "deterministic reached-state fixture policy",
+  "full_summary": "artifacts/simulation_protocol_20261202/summary.json"
+}

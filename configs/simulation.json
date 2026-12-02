@@ -1,0 +1,30 @@
+{
+  "schema_version": "race-simulation-v1",
+  "backend": "mujoco",
+  "asset": "assets/sim/race7.xml",
+  "tasks": ["lift", "can", "square", "tool_hang"],
+  "task_goal_q": {
+    "lift": [0.10, -0.45, 0.72, 0.0, 0.42, 0.0, -0.22],
+    "can": [-0.18, -0.36, 0.54, 0.24, 0.36, -0.18, 0.12],
+    "square": [0.24, -0.58, 0.80, -0.30, 0.55, 0.18, -0.28],
+    "tool_hang": [-0.12, -0.50, 0.65, -0.22, 0.62, -0.12, 0.25]
+  },
+  "task_success_tolerance_rad": 0.08,
+  "seed": 20261202,
+  "demonstration_frequency_hz": 20,
+  "evaluation_frequencies_hz": [20, 40, 80],
+  "action_horizon": 16,
+  "policy_prediction_horizon": 32,
+  "num_candidates": 16,
+  "score_horizon": 8,
+  "inference_delay_s": 0.0,
+  "rollouts_per_point": 3,
+  "max_episode_seconds": 8.0,
+  "controller_hz": 500,
+  "joint_velocity_limits": [2.0, 2.0, 2.0, 2.5, 2.5, 3.0, 3.0],
+  "joint_acceleration_limits": [12.0, 12.0, 12.0, 15.0, 15.0, 18.0, 18.0],
+  "planner_velocity_margin": 0.7,
+  "planner_torque_margin": 0.99,
+  "policy_noise_rad": 0.015,
+  "randomize_goal_rad": 0.025
+}

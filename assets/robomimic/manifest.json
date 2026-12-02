@@ -1,0 +1,116 @@
+{
+  "schema_version": "race-robomimic-assets-v1",
+  "source": "amandlek/robomimic v1.5",
+  "dataset_type": "proficient-human",
+  "observation_type": "low_dim",
+  "files": [
+    {
+      "task": "lift",
+      "path": "lift/ph/low_dim_v15.hdf5",
+      "url": "https://huggingface.co/datasets/amandlek/robomimic/resolve/main/v1.5/lift/ph/low_dim_v15.hdf5?download=true",
+      "bytes": 21084088,
+      "sha256": "2067777cb8b532e9263dd09fd6448c41cc31224bb27be4a3b734010ae13eb540",
+      "demos": 200,
+      "min_samples": 36,
+      "max_samples": 64,
+      "total_samples": 9666,
+      "obs_keys": [
+        "object",
+        "robot0_eef_pos",
+        "robot0_eef_quat",
+        "robot0_eef_quat_site",
+        "robot0_gripper_qpos",
+        "robot0_gripper_qvel",
+        "robot0_joint_pos",
+        "robot0_joint_pos_cos",
+        "robot0_joint_pos_sin",
+        "robot0_joint_vel"
+      ],
+      "action_shape": [
+        59,
+        7
+      ]
+    },
+    {
+      "task": "can",
+      "path": "can/ph/low_dim_v15.hdf5",
+      "url": "https://huggingface.co/datasets/amandlek/robomimic/resolve/main/v1.5/can/ph/low_dim_v15.hdf5?download=true",
+      "bytes": 46889752,
+      "sha256": "3f2eb92e0a5025d0095e866ac16cc8092d6a762abe27dec90dbaff9027282962",
+      "demos": 200,
+      "min_samples": 82,
+      "max_samples": 151,
+      "total_samples": 23207,
+      "obs_keys": [
+        "object",
+        "robot0_eef_pos",
+        "robot0_eef_quat",
+        "robot0_eef_quat_site",
+        "robot0_gripper_qpos",
+        "robot0_gripper_qvel",
+        "robot0_joint_pos",
+        "robot0_joint_pos_cos",
+        "robot0_joint_pos_sin",
+        "robot0_joint_vel"
+      ],
+      "action_shape": [
+        118,
+        7
+      ]
+    },
+    {
+      "task": "square",
+      "path": "square/ph/low_dim_v15.hdf5",
+      "url": "https://huggingface.co/datasets/amandlek/robomimic/resolve/main/v1.5/square/ph/low_dim_v15.hdf5?download=true",
+      "bytes": 51145256,
+      "sha256": "45d8cabb6d57a4c03e839aa5e4b3e58fb60fe8bd20e1951fec563a2abfd14951",
+      "demos": 200,
+      "min_samples": 107,
+      "max_samples": 236,
+      "total_samples": 30154,
+      "obs_keys": [
+        "object",
+        "robot0_eef_pos",
+        "robot0_eef_quat",
+        "robot0_eef_quat_site",
+        "robot0_gripper_qpos",
+        "robot0_gripper_qvel",
+        "robot0_joint_pos",
+        "robot0_joint_pos_cos",
+        "robot0_joint_pos_sin",
+        "robot0_joint_vel"
+      ],
+      "action_shape": [
+        127,
+        7
+      ]
+    },
+    {
+      "task": "tool_hang",
+      "path": "tool_hang/ph/low_dim_v15.hdf5",
+      "url": "https://huggingface.co/datasets/amandlek/robomimic/resolve/main/v1.5/tool_hang/ph/low_dim_v15.hdf5?download=true",
+      "bytes": 198601752,
+      "sha256": "c5cb01b119a109a3d4842ca515906e86f1f35a8ee1a333d22b3503c1a513a8f4",
+      "demos": 200,
+      "min_samples": 332,
+      "max_samples": 744,
+      "total_samples": 95962,
+      "obs_keys": [
+        "object",
+        "robot0_eef_pos",
+        "robot0_eef_quat",
+        "robot0_eef_quat_site",
+        "robot0_gripper_qpos",
+        "robot0_gripper_qvel",
+        "robot0_joint_pos",
+        "robot0_joint_pos_cos",
+        "robot0_joint_pos_sin",
+        "robot0_joint_vel"
+      ],
+      "action_shape": [
+        681,
+        7
+      ]
+    }
+  ]
+}

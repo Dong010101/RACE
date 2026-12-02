@@ -4,5 +4,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 artifacts/
+assets/robomimic/*
+!assets/robomimic/manifest.json
 build/
 dist/

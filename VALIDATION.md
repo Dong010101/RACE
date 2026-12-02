@@ -1,12 +1,12 @@
 # 本地验证记录
 
-验证日期：2026-12-01（Asia/Shanghai）。环境为本目录 `.venv`，Python 3.11.17；数值依赖 NumPy 1.26.4、SciPy 1.17.1、TOPPRA 0.6.3，MuJoCo 3.17.0。完整版本见 `requirements-lock.txt`。
+验证日期：2026-12-02（Asia/Shanghai）。环境为本目录 `.venv`，Python 3.11.17；数值依赖 NumPy 1.26.4、SciPy 1.17.1、TOPPRA 0.6.3，MuJoCo 3.17.0。完整版本见 `requirements-lock.txt`。
 
 ## 已执行
 
 ```bash
 .venv/bin/python -m pytest -q
-# 51 passed（包含下述部署测试）
+# 54 passed（包含下述部署和仿真测试）
 
 .venv/bin/python -m race.demo --output artifacts/demo_20261201
 .venv/bin/python -m race.offline \
@@ -51,6 +51,23 @@
 离线 CLI 与直接规划保存的 NPZ 已逐字段比较，结果完全一致。
 
 这些结果只证明本地算法和接口通过所列检查。没有运行训练模型、RoboMimic 操作任务、接触动力学闭环或真机试验，不能据此声称达到论文的成功率或任务加速倍数。
+
+## CPU MuJoCo 仿真验证
+
+仿真资产通过 `scripts/setup_sim.py --validate-robomimic` 检查，XML 模型为 `nq=14`、`nv=13`、`nu=7`，包含 `task_target` 和 `eef` 两个 site。四个 RoboMimic v1.5 PH low-dimensional 文件均为 200 条演示，数据结构和 SHA256 记录在 `docs/robomimic_validation.json` 与 `assets/robomimic/manifest.json`。
+
+完整协议运行命令如下。
+
+```bash
+.venv/bin/python -m race.sim \
+  --config configs/simulation.json \
+  --output artifacts/simulation_protocol_20261202 \
+  --rollouts 3
+```
+
+本次运行覆盖 4 个任务、3 种方法、3 个频率和每点 3 次 rollout，共 108 个 episode、36 个统计点，完成 68 个 episode。`race` 方法的平均规划耗时约为 4.10 到 6.87 ms。当前 fixture policy 的成功率和 speedup 只用于确认执行链路和统计逻辑，不能解释为论文结果。汇总记录见 `docs/simulation_validation.json`，原始结果见 `artifacts/simulation_protocol_20261202/summary.json`。
+
+RACE 仿真没有把 Isaac Sim 和 Flexiv 插件设为前置条件。尝试直接使用本机 `robosuite==1.5.1` 和 `mujoco==3.17.0` 的环境时，官方环境初始化在 qpos 索引断言处不兼容，因此本次采用独立 MuJoCo XML 资产完成 CPU 仿真。RoboMimic 数据仍按官方 v1.5 下载并完成结构校验，后续训练适配可以单独使用兼容的 robosuite 环境。
 
 ## PTS / FreeSpeed 框架复用验证
 

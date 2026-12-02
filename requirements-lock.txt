@@ -15,9 +15,11 @@ h5py==3.16.0
 idna==3.20
 iniconfig==2.3.1
 kiwisolver==1.5.1
+llvmlite==0.50.0
 matplotlib==3.11.2
 msgpack==1.1.1
 mujoco==3.17.0
+numba==0.68.1
 numpy==1.26.4
 opencv-python-headless==4.11.0.86
 opentelemetry-api==1.45.2
@@ -32,9 +34,12 @@ pyparsing==3.3.3
 pytest==8.4.2
 python-dateutil==4.0.0
 pyyaml==6.0.4
+robosuite==1.5.1
 scipy==1.17.1
 starlette==1.10.0
+termcolor==3.3.0
 toppra==0.6.3
+tqdm==4.70.1
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 tzdata==2026.6

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mujoco model="race7">
+  <compiler angle="radian" coordinate="local"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <size nconmax="256" njmax="512"/>
+  <default>
+    <joint type="hinge" damping="1.2" armature="0.02" limited="true"/>
+    <geom condim="3" friction="0.8 0.1 0.01" density="700"/>
+    <position kp="35"/>
+  </default>
+  <asset>
+    <material name="arm_gray" rgba="0.35 0.38 0.42 1"/>
+    <material name="table" rgba="0.18 0.20 0.22 1"/>
+    <material name="object_orange" rgba="0.9 0.28 0.04 1"/>
+    <material name="target_green" rgba="0.1 0.8 0.2 0.35"/>
+  </asset>
+  <worldbody>
+    <light name="key" pos="1 -1 2.5" dir="-1 1 -2" diffuse="0.8 0.8 0.8"/>
+    <geom name="floor" type="plane" pos="0 0 0" size="3 3 0.1" material="table"/>
+    <geom name="table_top" type="box" pos="0.35 0 0.42" size="0.75 0.65 0.04" material="table"/>
+    <body name="base" pos="0 0 0.46">
+      <joint name="joint1" axis="0 0 1" range="-3.14 3.14"/>
+      <geom name="link1" type="capsule" fromto="0 0 0 0 0 0.18" size="0.055" material="arm_gray"/>
+      <body name="link2_body" pos="0 0 0.18">
+        <joint name="joint2" axis="0 1 0" range="-2.4 2.4"/>
+        <geom name="link2" type="capsule" fromto="0 0 0 0 0 0.28" size="0.05" material="arm_gray"/>
+        <body name="link3_body" pos="0 0 0.28">
+          <joint name="joint3" axis="0 1 0" range="-2.4 2.4"/>
+          <geom name="link3" type="capsule" fromto="0 0 0 0 0 0.26" size="0.045" material="arm_gray"/>
+          <body name="link4_body" pos="0 0 0.26">
+            <joint name="joint4" axis="1 0 0" range="-3.14 3.14"/>
+            <geom name="link4" type="capsule" fromto="0 0 0 0 0 0.22" size="0.04" material="arm_gray"/>
+            <body name="link5_body" pos="0 0 0.22">
+              <joint name="joint5" axis="0 1 0" range="-2.4 2.4"/>
+              <geom name="link5" type="capsule" fromto="0 0 0 0 0 0.17" size="0.035" material="arm_gray"/>
+              <body name="link6_body" pos="0 0 0.17">
+                <joint name="joint6" axis="1 0 0" range="-3.14 3.14"/>
+                <geom name="link6" type="capsule" fromto="0 0 0 0 0 0.13" size="0.03" material="arm_gray"/>
+                <body name="link7_body" pos="0 0 0.13">
+                  <joint name="joint7" axis="0 1 0" range="-3.14 3.14"/>
+                  <geom name="wrist" type="capsule" fromto="0 0 0 0 0 0.10" size="0.026" material="arm_gray"/>
+                  <site name="eef" pos="0 0 0.12" size="0.018" rgba="0.1 0.7 0.9 1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="task_object" pos="0.35 0 0.52">
+      <freejoint name="object_free"/>
+      <geom name="task_cube" type="box" size="0.045 0.045 0.045" material="object_orange" mass="0.08"/>
+    </body>
+    <site name="task_target" pos="0.35 0 0.78" size="0.07" material="target_green"/>
+  </worldbody>
+  <actuator>
+    <position name="act_joint1" joint="joint1" ctrlrange="-3.14 3.14" kp="45"/>
+    <position name="act_joint2" joint="joint2" ctrlrange="-2.4 2.4" kp="45"/>
+    <position name="act_joint3" joint="joint3" ctrlrange="-2.4 2.4" kp="45"/>
+    <position name="act_joint4" joint="joint4" ctrlrange="-3.14 3.14" kp="35"/>
+    <position name="act_joint5" joint="joint5" ctrlrange="-2.4 2.4" kp="35"/>
+    <position name="act_joint6" joint="joint6" ctrlrange="-3.14 3.14" kp="30"/>
+    <position name="act_joint7" joint="joint7" ctrlrange="-3.14 3.14" kp="30"/>
+  </actuator>
+</mujoco>

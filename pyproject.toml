@@ -12,6 +12,8 @@ dependencies = ["numpy>=1.26,<2", "scipy>=1.11,<2", "toppra==0.6.3"]
 [project.optional-dependencies]
 data = ["h5py>=3.10,<4"]
 sim = ["mujoco>=3.2,<4"]
+simulation = ["mujoco>=3.2,<4", "h5py>=3.10,<4"]
+robomimic = ["robosuite>=1.5.1,<2", "numba>=0.59,<1", "termcolor>=2,<4", "tqdm>=4.60,<5"]
 dev = ["pytest>=8,<9", "h5py>=3.10,<4", "mujoco>=3.2,<4"]
 deploy = ["h5py>=3.10,<4", "opencv-python-headless>=4.8,<4.12", "PyYAML>=6,<7", "msgpack==1.1.1", "websockets>=14,<16", "Pillow>=10", "fastapi>=0.116", "uvicorn>=0.30"]
 
@@ -22,6 +24,7 @@ race-relabel = "race.data:main"
 race-run = "race.run:main"
 race-server = "race.server:main"
 race-trial = "race.trial:main"
+race-sim = "race.sim:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
